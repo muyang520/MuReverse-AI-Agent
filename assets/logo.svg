@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="wBg2" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#FAFBFD"/>
+      <stop offset="100%" stop-color="#EEF2F7"/>
+    </linearGradient>
+    <linearGradient id="wRim2" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="pulseGrad2" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="48%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="sparkGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <filter id="dockShadow2" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="0" dy="20" stdDeviation="19" flood-color="#0F172A" flood-opacity="0.18"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <filter id="logoShadow2" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1E3A8A" flood-opacity="0.15"/>
+    </filter>
+    <clipPath id="clipW2"><path d="M 284.0 96.0 L 740.0 96.0 C 850.9 96.0, 928.0 173.1, 928.0 284.0 L 928.0 740.0 C 928.0 850.9, 850.9 928.0, 740.0 928.0 L 284.0 928.0 C 173.1 928.0, 96.0 850.9, 96.0 740.0 L 96.0 284.0 C 96.0 173.1, 173.1 96.0, 284.0 96.0 Z"/></clipPath>
+    <!-- Crisp Swiss negative-space mask so the pulse beam cleanly pierces the left & right phone walls -->
+    <mask id="frameMask2">
+      <rect x="0" y="0" width="1024" height="1024" fill="white"/>
+      <rect x="284" y="486" width="84" height="92" rx="18" fill="black"/>
+      <rect x="656" y="486" width="84" height="92" rx="18" fill="black"/>
+    </mask>
+  </defs>
+
+  <path d="M 284.0 96.0 L 740.0 96.0 C 850.9 96.0, 928.0 173.1, 928.0 284.0 L 928.0 740.0 C 928.0 850.9, 850.9 928.0, 740.0 928.0 L 284.0 928.0 C 173.1 928.0, 96.0 850.9, 96.0 740.0 L 96.0 284.0 C 96.0 173.1, 173.1 96.0, 284.0 96.0 Z" fill="url(#wBg2)" filter="url(#dockShadow2)"/>
+
+  <g clip-path="url(#clipW2)">
+    <path d="M 285.4 98.5 L 738.6 98.5 C 848.9 98.5, 925.5 175.1, 925.5 285.4 L 925.5 738.6 C 925.5 848.9, 848.9 925.5, 738.6 925.5 L 285.4 925.5 C 175.1 925.5, 98.5 848.9, 98.5 738.6 L 98.5 285.4 C 98.5 175.1, 175.1 98.5, 285.4 98.5 Z" fill="none" stroke="url(#wRim2)" stroke-width="5"/>
+
+    <g filter="url(#logoShadow2)">
+      <!-- Phone Frame with crisp negative-space gaps where traffic pulse pierces -->
+      <path mask="url(#frameMask2)" d="
+        M 572 242
+        L 402 242
+        C 356 242, 326 272, 326 318
+        L 326 706
+        C 326 752, 356 782, 402 782
+        L 622 782
+        C 668 782, 698 752, 698 706
+        L 698 432"
+        fill="none" stroke="#0F172A" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Minimal Dynamic Island & Home indicator -->
+      <line x1="468" y1="312" x2="544" y2="312" stroke="#0F172A" stroke-width="22" stroke-linecap="round"/>
+      <line x1="466" y1="714" x2="558" y2="714" stroke="#94A3B8" stroke-width="18" stroke-linecap="round"/>
+
+      <!-- Crisp Traffic Probe Heartbeat Wave piercing through phone -->
+      <path d="
+        M 258 532
+        L 394 532
+        L 446 420
+        L 514 624
+        L 580 462
+        L 622 532
+        L 766 532"
+        fill="none" stroke="url(#pulseGrad2)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <circle cx="258" cy="532" r="21" fill="#0EA5E9"/>
+      <circle cx="766" cy="532" r="21" fill="#6366F1"/>
+
+      <!-- Crisp 4-point AI Agent Spark in upper-right corner -->
+      <path d="
+        M 696 202
+        C 702 268, 726 292, 792 298
+        C 726 304, 702 328, 696 394
+        C 690 328, 666 304, 600 298
+        C 666 292, 690 268, 696 202 Z"
+        fill="url(#sparkGrad2)"/>
+    </g>
+  </g>
+</svg>
