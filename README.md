@@ -13,6 +13,7 @@
   <a href="./README_EN.md">English</a> ·
   <a href="https://github.com/muyang520/MuProbe-Agent/releases/latest"><strong>立即下载 v1.0.0 正式版</strong></a> ·
   <a href="./docs/USER_GUIDE.md">零基础完整使用教程</a> ·
+  <a href="./FAQ.md">常见问题与对比 (FAQ)</a> ·
   <a href="./skills/">10 大开源逆向 Skills</a> ·
   <a href="./CHANGELOG.md">更新日志</a> ·
   <a href="https://muprobe.com">官方网站 (muprobe.com)</a>
