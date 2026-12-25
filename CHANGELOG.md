@@ -5,6 +5,29 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.1] - 2026-12-25
+
+**MuProbe Agent v1.0.1** 带来全新品牌蓝极简时间线更新弹窗、未越狱 iOS 免驱动 AirPlay 同屏、自定义签名 CA 证书链热切换、全平台 `mobile + sudo` 越狱一键推送与多项 macOS/Windows 稳定性修复。
+
+### 新增功能
+- **品牌配色 B1 极简时间线更新弹窗**：全新独立「更新日志 / What's New」弹窗与多版本时间线，支持免 GitHub API 限流自动回退拉取 `CHANGELOG.md`、一键跳过当前版本、强制刷新检测与「下载 → SHA-256 校验 → 自动重启」三段式升级进度条。
+- **未越狱 iOS 免驱动 AirPlay 投屏（`MuAirPlay`）与 60 秒新手向导**：内置纯 Go AirPlay 镜像接收端实现全平台零驱动观看未越狱 iOS 画面；新增高码率画质记忆、USB 插拔自动热监测与零基础快速上手向导。
+- **MuProxy 自定义签名 CA 证书链热导入**：支持导入 `mitmproxy-ca.pem`、Charles / Burp 根证书或企业多级中间 CA PEM（兼容 ECDSA / RSA），热切换生效并支持一键还原内置 CA。
+- **抓包免前缀全局检索与响应体内搜索定位**：搜索框输入任意关键词即可直查全报文内容，响应体预览支持站内高亮跳转并将大响应预览上限提升至 `2 MB`。
+- **越狱 iOS `mobile + sudo` 自动提权与动态越狱源组件下拉框**：自动兼容 Dopamine / Rootless / RootHide 仅设置 `mobile` 密码环境并一键解锁 SSH `root` 直连；实时拉取 `https://apt.muprobe.com/Packages` 下拉选择推送 `muprobe_agent`、`SSL Kill Switch 3` 或组合套件。
+- **全量脱敏运行日志面板与无线设备一键管理**：内置实时运行日志查看器（自动掩码 API Key / Bearer Token），支持局域网自动发现开关与一键断开全部无线设备。
+
+### 性能优化
+- **抓包引擎大文件流式转发与防自环保护**：视频及大体积响应零缓冲流式透传显著降低内存占用，新增代理自环拦截与前端流事件瘦身，同时完整保留 `User-Agent`、`X-Requested-With` 与 TLS 告警信息。
+- **设备列表严格按连接先后顺序排列**：持久化设备接入次序，彻底消除多设备投屏、刷新或重启时卡片上下跳动。
+
+### 问题修复
+- **修复 macOS 本机 HTTPS 抓包与一键信任证书**：开启「免装证书(Apple)」时全平台（含 macOS）本机回环均自动走标准可信 CA 不再影响本机浏览器；macOS 系统代理同步覆盖全部活跃物理网卡（Ethernet + Wi-Fi）、仅设置 HTTP/HTTPS（不误开 SOCKS 防火墙避免与 Clash/FlClash Fake-IP 冲突）、自动合并本地绕过域并在退出或崩溃重启时自动恢复；修复 `trust_local_ca` 非 root 信任失败问题。
+- **修复 iOS 一键推送 `SCP 上传认证被拒绝`**：已使用 `root` 登录时不再改动密码与 `sshd_config`，仅在回退 `mobile + sudo` 时改用 Procursus 非交互 `pw usermod root -h 0` 安全解锁，并为 SCP 增加 `root → mobile` 自动回退。
+- **修复 Windows CLI 安装与界面细节**：修复 Windows 安装日志 GBK 乱码与便携版 npm 镜像回退、修复 MIUI/HyperOS 注入权限提示、修复「连接向导」React Error #310 崩溃、修复分屏窄窗下 Case Workspace 菜单裁切，并补齐 ZCode / WorkBuddy 发现路径。
+
+---
+
 ## [1.0.0] - 2026-12-25
 
 **MuProbe Agent v1.0.0 正式版** 全平台首发，同步提供 **macOS（Apple Silicon `arm64` / Intel `x86_64`）· Windows `x64` · Linux `x64`** 四款原生安装包，配套越狱端守护组件统一为 `muprobe_agent v1.0.0`（APT 源：`https://apt.muprobe.com/`），并开源内置的 **10 大移动端逆向 Agent Skills（`./skills/`）**。
