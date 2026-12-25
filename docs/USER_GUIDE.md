@@ -18,7 +18,7 @@ flowchart LR
 
 - **双平台真机 60FPS 同屏群控**：同时控制多台 Android / iPhone 真机，统一提供 10 键矢量快捷栏（返回、主页、多任务、音量、无损 PNG 截图、实时 MP4 录屏、锁屏唤醒、置顶、流重置），支持越狱 iOS 免 Frida 原生内存砸壳。
 - **内置全协议抓包内核（`MuProxy`）**：无需另装 Charles / Fiddler；同端口支持 HTTP/HTTPS/HTTP2/WebSocket/gRPC/SOCKS5，自动绑定手机代理与系统根证书，内置 20 种载荷视图、断点改包、Mock 与重放。
-- **18 款 AI 客户端配置中枢 & 多标签工作台**：统一管理 Claude Code、Codex、Antigravity、Gemini CLI、Kimi Code、OpenCode、Qoder、Copilot CLI 等 18 款工具，支持 `仅软件内 / 全局终端` 一键无损切换，在右侧直接贴图、读包、写脚本并一键沙箱试跑。
+- **18 款 AI 客户端配置中枢 & 多标签工作台**：统一管理 Claude Code、Codex、Antigravity、ZCode、WorkBuddy、Gemini CLI、Kimi Code、OpenCode、Qoder、CodeBuddy、Cline、Copilot CLI 等 18 款工具，支持 `仅软件内 / 全局终端` 一键无损切换，在右侧直接贴图、读包、写脚本并一键沙箱试跑。
 - **逆向效率百宝箱**：内置自适应三栏编解码工作台（85 种算子）、可运行 `curl 转 21 语言代码`（支持 15 秒安全沙箱运行 & 直接发请求）、`⌘⌥F` 越狱 iOS 无线 Frida 快捷启动、跨电脑端到端加密（E2EE）双向无感云同步。
 
 ---
@@ -152,7 +152,7 @@ MuProbe Agent 不捆绑销售 Token，你可以自由接入任何官方 API Key�
 
 ### 2. 给 18 款客户端分配模型（零污染原生配置）
 
-在 **「AI 枢纽 → 本机 Agent」** 页面，每个已安装的客户端（Claude Code、Codex、Antigravity、Gemini CLI、OpenCode、Kimi Code 等）右侧均可独立设置：
+在 **「AI 枢纽 → 本机 Agent」** 页面，每个已安装的客户端（Claude Code、Codex、Antigravity、ZCode、WorkBuddy、Gemini CLI、OpenCode、Kimi Code 等，未自动探测到的桌面端也可切换到「全部客户端」或自定义配置文件路径）右侧均可独立设置：
 
 - **供应源与模型下拉框**：选 **「跟随本机终端」** 则保持该工具原有官方登录零侵入；选任意已添加供应源即可一键接管驱动。
 - **生效范围（`仅软件内` / `全局终端`）**：
