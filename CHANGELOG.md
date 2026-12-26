@@ -5,6 +5,24 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.0.2] - 2026-12-26
+
+**MuProbe Agent v1.0.2** 重磅推出**内置多标签 JS 逆向浏览器**、**经典三栏 CyberChef 编解码工作台**、**5 款可卸载 S 级逆向 Skills**、**21 款 AI 客户端全量对齐（含 DeepSeek Harness 三模式与 Gemini 零污染隔离）**，并完成 macOS / Windows / Linux 三端真机全量 QA 深度修复。
+
+### 新增功能
+- **内置多标签 JS 逆向浏览器工作台**：集成多标签原生 WebView、地址栏历史记忆与书签、移动端 UA 切换、F12 全量网络请求抓取、6 大类 JS Hook（Cookie / Storage / Eval / JSON / Crypto / Fetch·XHR·WebSocket）与完整调用链追踪、Cookie/Header 条件断点、自定义函数 Hook、交互式 REPL 及 AI MCP 浏览器直控。
+- **经典固定三栏 CyberChef 编解码工作台**：重构为经典三栏布局（算子库 / 配方区 / 输入输出），支持实时选中字符数统计与全量 Rust 高性能编解码算子。
+- **新增 5 款精选 S 级逆向 Skills（支持自由卸载）**：内置 Android 静态 API 逆向、JS 加密入口定位与反混淆、Webpack/补环境、JS RPC 自动化与 Web 协议爬虫 5 套合规模板，并可在发现中心按需一键卸载或重装。
+- **21 款 AI 客户端配置规范对齐与 DeepSeek Harness (`dsh`) 三模式全栈支持**：全面对齐全部 21 款 CLI 与桌面端配置结构；完整打通 `dsh` 单 Key 原生直连、MuRouter 多 Key 粘滞池与跟随本机终端三模式，以及 Agent 专属参数定制注入、三端原生图片 Vision OCR 与 14 款 CLI 内置抽屉 / PTY TUI 协同。
+- **设备管理工作台卡片/列表双视图与单机 SSH 密码**：全新极简设备卡片与紧凑列表双模式切换、筛选搜索栏、投屏窗口内置录屏计时开关、单设备独立 iOS SSH 密码记忆及新版 60 秒新手向导。
+
+### 问题修复
+- **彻底修复 AirPlay 花屏、色偏、断联、横屏与录屏损坏**：支持 iOS 横竖屏自动旋转缩放；通过 GOP 重放、SPS/PPS 同步、关键帧门控与 BT.709 色彩校正消除 macOS / Windows 绿屏花屏；采用 macOS 硬件 `AVAssetWriter` 与 Win/Linux 完整 GOP 缓存根治录屏花屏及 0 字节文件；修复后台保活断联与未投屏录屏报错后停止按钮卡死。
+- **修复 AI Agent 跨端隔离与兼容问题**：新增 Gemini CLI `GEMINI_CLI_HOME` 独立运行时目录，彻底解决「仅软件内」模式下因宿主机 `oauth-personal` 导致 `Invalid auth method selected.` 且零污染宿主机配置；`grokbuild` 同步双写 `config.toml` 与 `user-settings.json`；Windows ConPTY 释放改后台线程彻底消除关闭 TUI 阻塞。
+- **修复多端投屏、录屏与抓包核心缺陷**：多机平铺按设备真实宽高比动态计算列宽实现三端零重叠；Windows Android 录屏改由 ConPTY 优雅 `Ctrl+C` 落盘根治 0 字节 MP4；Linux 无声卡环境自动附加 `--no-audio` 并补全 `LD_LIBRARY_PATH`；Linux WebKitGTK 代理上下文自动信任 MuProxy 自签 MITM 证书；MuProxy 重写与弱网规则全面支持 `*` 通配符；修复 `proxy_stop` 后立即重启偶发 Windows `WSAEADDRINUSE (10048)`；修复内置浏览器 REPL 与 AI 操控触发同步 JS Hook 被静默吞掉的问题，并补齐 macOS `muprobe://` Deep Link 协议注册。
+
+---
+
 ## [1.0.1] - 2026-12-25
 
 **MuProbe Agent v1.0.1** 带来全新品牌蓝极简时间线更新弹窗、未越狱 iOS 免驱动 AirPlay 同屏、自定义签名 CA 证书链热切换、全平台 `mobile + sudo` 越狱一键推送与多项 macOS/Windows 稳定性修复。
